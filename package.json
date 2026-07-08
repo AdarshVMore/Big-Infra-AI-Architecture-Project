@@ -1,0 +1,16 @@
+{
+  "name": "big-infra-ai-architecture-project",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "dev" : "bun --watch agentLoop.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.10.0"
+  }
+}
