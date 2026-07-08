@@ -8,7 +8,7 @@
     "typescript": "^5"
   },
   "scripts": {
-    "dev" : "bun --watch agentLoop.ts"
+    "dev agentloop" : "bun --watch agentLoop-index.ts"
   },
   "dependencies": {
     "@google/genai": "^2.10.0"
