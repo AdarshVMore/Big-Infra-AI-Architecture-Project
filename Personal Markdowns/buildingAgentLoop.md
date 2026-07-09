@@ -8,13 +8,14 @@
 
 - TUI to use it
 
-- Things to ADD init
+- Things to ADD in Agent Loop
     - Context Management
     - Subagents
     - Approve request / Reject request
     - Guard Rails
     - Sessions Management
     - token usage calculation
+    - multi providers
 
 - Run it on Kubernetes PODs (for COding harness & lovable architecture)
 
