@@ -8,8 +8,8 @@
     "typescript": "^5"
   },
   "scripts": {
-    "dev loop": "bun --watch agentLoop-index.ts",
-    "dev": "bun --watch open-tui-index.ts"
+    "loop": "bun --watch src/agentLoop.ts",
+    "tui": "bun --watch src/tui.ts"
   },
   "dependencies": {
     "@google/genai": "^2.10.0",

@@ -8,15 +8,24 @@ import {
   TextRenderable,
 } from "@opentui/core";
 import fs from "fs";
+import { agentLoop } from "./agentLoop";
+import { ContextManagement } from "./context-management";
+import type { ChatMessage } from "./types/type";
+import { Session } from "./sessions";
 
-type MessageRole = "user" | "assistant" | "system";
+const messages: ChatMessage[] = [
+  {
+    role: "system",
+    text: "Agent TUI ready. Type a prompt and press Enter.",
+  },
+  {
+    role: "user",
+    text: "this is my prompt.",
+  },
+];
 
-export type ChatMessage = {
-  role: MessageRole;
-  text: string;
-};
-
-export type AgentHandler = (prompt: string) => Promise<string> | string;
+let session:Session = new Session()
+let context:ContextManagement = new ContextManagement(messages, session)
 
 function debugInFile(...args: unknown[]) {
   const line = args
@@ -31,25 +40,6 @@ function toDisplayText(value: unknown): string {
   if (typeof value === "string") return value;
   if (value == null) return "";
   return JSON.stringify(value, null, 2);
-}
-
-const messages: ChatMessage[] = [
-  {
-    role: "system",
-    text: "Agent TUI ready. Type a prompt and press Enter.",
-  },
-  {
-    role: "user",
-    text: "this is my prompt.",
-  },
-];
-
-let agentHandler: AgentHandler = async (prompt) => {
-  await new Promise((r) => setTimeout(r, 2000));
-  return `Echo: ${prompt}`;
-};
-export function setAgentHandler(handler: AgentHandler) {
-  agentHandler = handler;
 }
 
 function formatMessages(msgs: ChatMessage[]): string {
@@ -123,14 +113,15 @@ export function updateLastAssistantMessage(text: unknown) {
 async function handleSubmit(raw: unknown) {
   const prompt = toDisplayText(raw).trim();
   if (!prompt) return;
-
+  
   appendMessage({ role: "user", text: prompt });
   promptInput.value = "";
-
-  appendMessage({ role: "assistant", text: "Thinking…" });
-
+  
   try {
-    const response = await agentHandler(prompt);
+    const {response, inputToken, outputToken, totalToken} = await agentLoop(prompt)
+    
+    context.calculateTokens(" " , inputToken, outputToken, totalToken)
+    appendMessage({ role: "assistant", text: response });
     updateLastAssistantMessage(toDisplayText(response));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

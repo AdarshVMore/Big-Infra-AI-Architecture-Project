@@ -53,7 +53,6 @@
 
 // let interaction;
 
-
 // async function AIResponse(prompt){
 //     interaction = await ai.interactions.create({
 //       model: "gemini-3.5-flash",
@@ -66,7 +65,7 @@
 // }
 
 // async function agentLoop(prompt) {
-  
+
 //   while (true) {
 //     const currentInteraction = await AIResponse(prompt)
 
@@ -103,11 +102,6 @@
 
 // agentLoop(userPrompt)
 
-
-
-
-
-
 import { GoogleGenAI } from "@google/genai";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
@@ -120,7 +114,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-const bashTool : any= {
+const bashTool: any = {
   type: "function",
   name: "bash_tool",
   description: "Runs bash commands on the machine.",
@@ -156,10 +150,7 @@ const availableFunctions = {
   },
 };
 
-async function AIResponse(
-  input: any,
-  previousInteractionId?: string,
-) {
+async function AIResponse(input: any, previousInteractionId?: string) {
   return ai.interactions.create({
     model: "gemini-2.5-flash",
     input,
@@ -168,24 +159,22 @@ async function AIResponse(
   });
 }
 
-async function agentLoop(userPrompt: string) {
+export async function agentLoop(userPrompt: string) {
   let input: any = userPrompt;
   let previousInteractionId: string | undefined;
 
   while (true) {
-    const interaction:any = await AIResponse(
-      input,
-      previousInteractionId,
-    );
+    const interaction: any = await AIResponse(input, previousInteractionId);
+
+    console.log("interaction ====> ", interaction);
 
     const functionResults = [];
 
     for (const step of interaction.steps) {
       if (step.type !== "function_call") continue;
 
-      const tool = availableFunctions[
-        step.name as keyof typeof availableFunctions
-      ];
+      const tool =
+        availableFunctions[step.name as keyof typeof availableFunctions];
 
       if (!tool) {
         throw new Error(`Unknown tool: ${step.name}`);
@@ -210,19 +199,22 @@ async function agentLoop(userPrompt: string) {
       });
     }
 
-  
     if (functionResults.length === 0) {
       console.log(interaction.output_text);
-      return interaction.output_text;
+      return {
+        response: interaction.output_text,
+        inputToken: interaction.usage.total_input_tokens,
+        outputToken: interaction.usage.total_output_tokens,
+        totalToken: interaction.usage.total_tokens,
+      };
     }
 
-    
     input = functionResults;
     previousInteractionId = interaction.id;
-    // this previousInteractId is used to get the resaoning did at this interaction Id to get this current result, 
+    // this previousInteractId is used to get the resaoning did at this interaction Id to get this current result,
     // reasoning for a specific response from AI is stored beside this InteractionId
     // without it AI loses the chain of reasoning, on how did this response come from
   }
 }
 
-agentLoop("List all the files in the current directory.");
+agentLoop("hii");

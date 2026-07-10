@@ -1,19 +1,33 @@
-class ContextManagement{
-    private content:string
+import { Session } from "./sessions"
+import type { ChatMessage } from "./types/type"
 
-    constructor(content:string){
+export class ContextManagement{
+    private content:ChatMessage[]
+
+    constructor(content:ChatMessage[], private session:Session){
         this.content = content
+        this.session = session
     }
 
-    compact(){
+    calculateTokens(sessionId:string, inputToken:number, outputToken:number, totalToken:number){
+        const currentSession = this.session.session_token_map.get(sessionId)
+        if(!currentSession){
+            throw new Error("this sessionId does not exist, or there is no current session")
+        }
+        currentSession.input += inputToken
+        currentSession.output += outputToken
+        currentSession.total += totalToken
+    }
+
+    compact(sessionId:string){
 
     }
 
-    summarize(){
+    summarize(sessionId:string){
 
     }
 
-    isolate(){
+    isolate(sessionId:string){
 
     }
 
