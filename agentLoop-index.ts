@@ -120,7 +120,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-const bashTool = {
+const bashTool : any= {
   type: "function",
   name: "bash_tool",
   description: "Runs bash commands on the machine.",
@@ -173,7 +173,7 @@ async function agentLoop(userPrompt: string) {
   let previousInteractionId: string | undefined;
 
   while (true) {
-    const interaction = await AIResponse(
+    const interaction:any = await AIResponse(
       input,
       previousInteractionId,
     );

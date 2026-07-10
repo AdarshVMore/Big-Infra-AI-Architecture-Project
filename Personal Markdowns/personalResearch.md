@@ -44,6 +44,7 @@
 - Memory
     - episodic, Long term, Short term, 
 - RAG , vector DB , ASTs
+    - AST => tree_sitter to create chunks of codebase , indexing to be done manually based on chunkId, retrieval will get the chunkIds and we will use the index to get relevant chunkIds and then those chunks from the vector DB (else we dont need vector DB here)
 - Agents, Sub-Agents
 - Sessions
 - Observability

@@ -1,6 +1,41 @@
-hii
-[object Object]
-[object Object]
-hellow there
-[object Object]
-[object Object]
+submit raw: hii
+append: {
+  "role": "user",
+  "text": "hii"
+}
+all messages: [
+  {
+    "role": "system",
+    "text": "Agent TUI ready. Type a prompt and press Enter."
+  },
+  {
+    "role": "user",
+    "text": "this is my prompt."
+  },
+  {
+    "role": "user",
+    "text": "hii"
+  }
+]
+append: {
+  "role": "assistant",
+  "text": "Thinking…"
+}
+all messages: [
+  {
+    "role": "system",
+    "text": "Agent TUI ready. Type a prompt and press Enter."
+  },
+  {
+    "role": "user",
+    "text": "this is my prompt."
+  },
+  {
+    "role": "user",
+    "text": "hii"
+  },
+  {
+    "role": "assistant",
+    "text": "Thinking…"
+  }
+]
