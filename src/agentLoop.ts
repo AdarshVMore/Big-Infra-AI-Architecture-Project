@@ -166,8 +166,6 @@ export async function agentLoop(userPrompt: string) {
   while (true) {
     const interaction: any = await AIResponse(input, previousInteractionId);
 
-    console.log("interaction ====> ", interaction);
-
     const functionResults = [];
 
     for (const step of interaction.steps) {

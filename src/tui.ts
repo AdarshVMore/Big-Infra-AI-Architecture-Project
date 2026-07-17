@@ -27,6 +27,8 @@ const messages: ChatMessage[] = [
 let session:Session = new Session()
 let context:ContextManagement = new ContextManagement(messages, session)
 
+let currentSession
+
 function debugInFile(...args: unknown[]) {
   const line = args
     .map((arg) =>
@@ -96,6 +98,7 @@ function refreshOutput() {
 
 export function appendMessage(message: ChatMessage) {
   messages.push(message);
+  session.writeSession("1", message)
   refreshOutput();
 }
 
@@ -123,6 +126,7 @@ async function handleSubmit(raw: unknown) {
     context.calculateTokens(" " , inputToken, outputToken, totalToken)
     appendMessage({ role: "assistant", text: response });
     updateLastAssistantMessage(toDisplayText(response));
+    
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     updateLastAssistantMessage(`Error: ${message}`);
@@ -130,6 +134,9 @@ async function handleSubmit(raw: unknown) {
 
   promptInput.focus();
 }
+
+session.createSession("1")
+currentSession = session.getSession("1")
 
 promptInput.on(InputRenderableEvents.ENTER, handleSubmit);
 promptInput.focus();
